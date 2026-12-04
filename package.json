@@ -37,10 +37,5 @@
     "typescript": "6.0.3",
     "typescript-eslint": "^8.72.0",
     "vitest": "^4.1.12"
-  },
-  "pnpm": {
-    "overrides": {
-      "cross-spawn": ">=7.1.0"
-    }
   }
 }

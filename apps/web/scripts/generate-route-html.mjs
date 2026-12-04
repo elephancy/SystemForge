@@ -25,7 +25,7 @@ function render(page, pathname, indexable) {
     ["name", "description", page.description],
     ["property", "og:title", page.title],
     ["property", "og:description", page.description],
-    ["property", "og:url", `https://systemforge.elfeel.me${pathname ?? "/"}`],
+    ["property", "og:url", `https://systems.elfeel.me${pathname ?? "/"}`],
     ["name", "twitter:title", page.title],
     ["name", "twitter:description", page.description],
   ]) {
@@ -38,7 +38,7 @@ function render(page, pathname, indexable) {
     );
   }
   const canonical = pathname
-    ? `\n    <link rel="canonical" href="https://systemforge.elfeel.me${escape(pathname)}" />`
+    ? `\n    <link rel="canonical" href="https://systems.elfeel.me${escape(pathname)}" />`
     : "";
   return html.replace(
     "</head>",

@@ -526,7 +526,7 @@ describe("browser sharing and fallback", () => {
   it("posts canonical scenario payloads and returns short-link metadata", async () => {
     const receipt = {
       id: "scenario-id",
-      url: "https://systemforge.elfeel.me/scenario/scenario-id",
+      url: "https://systems.elfeel.me/scenario/scenario-id",
     };
     const fetchMock = vi.fn().mockResolvedValue(
       new Response(JSON.stringify(receipt), {
@@ -636,7 +636,7 @@ describe("browser sharing and fallback", () => {
             id: "58f4dbdf-d1d7-49dd-a80d-ec96f4323c16",
             status: "queued",
             statusUrl:
-              "https://systemforge.elfeel.me/api/runs/58f4dbdf-d1d7-49dd-a80d-ec96f4323c16",
+              "https://systems.elfeel.me/api/runs/58f4dbdf-d1d7-49dd-a80d-ec96f4323c16",
           }),
           { status: 202, headers: { "content-type": "application/json" } },
         ),

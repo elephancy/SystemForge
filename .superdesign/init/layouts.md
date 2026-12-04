@@ -357,7 +357,7 @@ export function LandingPage() {
       <footer className="site-footer">
         <span>SystemForge / Distributed systems laboratory</span>
         <a
-          href="https://github.com/elephancy/SystemForge"
+          href="https://github.com/elephancy/Systems"
           target="_blank"
           rel="noreferrer"
         >

@@ -186,9 +186,7 @@ export function parseNodeTelemetry(input: string): NodeTelemetryProfile {
 const clamp = (value: number, minimum: number, maximum: number): number =>
   Math.min(maximum, Math.max(minimum, value));
 
-// Calibration currently runs on the UI thread. Keep the complete bounded
-// search below a stricter aggregate budget than a single canonical run so a
-// large imported profile cannot make the workbench unresponsive.
+// Calibration runs on the UI thread and has a lower work budget than a canonical run.
 export const MAX_TELEMETRY_CALIBRATION_WORK_UNITS = 400_000;
 const MAX_TELEMETRY_CALIBRATION_RUNS = 44;
 

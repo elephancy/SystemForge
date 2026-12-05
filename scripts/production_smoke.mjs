@@ -121,7 +121,7 @@ for (const [path, title] of [
     typeof page.body !== "string" ||
     !page.body.includes(`<title>${title}</title>`) ||
     !page.body.includes(
-      `rel="canonical" href="https://systemforge.elfeel.me${path}"`,
+      `rel="canonical" href="https://systems.elfeel.me${path}"`,
     ) ||
     !page.body.includes('name="robots" content="index,follow"')
   )

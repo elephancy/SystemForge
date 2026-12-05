@@ -1,6 +1,6 @@
 # SystemForge
 
-SystemForge is a deterministic distributed-systems laboratory. Architectures can run entirely in the browser, while the production control plane accepts bounded canonical runs for durable sharing and comparison.
+[SystemForge](https://systems.elfeel.me/) is a deterministic distributed-systems lab. Run simulations in the browser or submit canonical runs for sharing and comparison.
 
 ## Product modes
 
@@ -8,15 +8,7 @@ SystemForge is a deterministic distributed-systems laboratory. Architectures can
 - **Custom** scenarios let authors define workloads, incidents, requirements, and shareable challenges.
 - **Interview** scenarios separate the interviewer brief and hidden evaluation criteria from the candidate's editable derived requirements, with enforced never, after-first-run, and interviewer-controlled reveal policies for canonical sessions.
 
-The local simulator is intentionally independent from the API. If the service is overloaded or unavailable, the installed application keeps editing and running locally while canonical submission and server-backed sharing are disabled.
-The canonical control plane separately bounds request concurrency, queued runs,
-durable records, stored short links, input size, serialized result size, and
-modeled work. Canonical architecture solving adds a separately bounded worker
-thread and falls back to the browser-local solver when server capacity is not
-available, so server pressure cannot remove the local workflow.
-The static shell is isolated from API capacity, cached by the service worker for
-returning browsers, and carries a separate Cloudflare stale-on-error policy so
-canonical overload does not turn into a blank product surface.
+Editing, simulation, and solving work locally when the API is unavailable. The service worker caches the static shell, and the control plane limits canonical requests, queued work, and durable records independently.
 
 SystemForge also has an optional, server-side AI assistance layer. When an
 operator explicitly enables and configures it, the Scenario Editor can turn a
@@ -64,9 +56,7 @@ editing. Then:
   compatible trend, and verify or export a retained replay; use **Compare** for
   architecture alternatives and **Report** for the current run evidence.
 
-The same validated inputs, engine version, seed, and action schedule reproduce
-the same modeled result. This is deterministic model evidence, not a production
-benchmark or captured service telemetry.
+Use the same inputs, engine version, seed, and action schedule to reproduce a modeled result.
 
 The Decision Workbench's **Field guide** keeps 21 disclosed production-system
 snapshots and 52 primary-source incident records searchable beside the modeled

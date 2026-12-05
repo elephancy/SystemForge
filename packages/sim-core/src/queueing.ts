@@ -41,11 +41,7 @@ const standardNormal = (random: DeterministicRandom): number => {
   return Math.sqrt(-2 * Math.log(first)) * Math.cos(2 * Math.PI * second);
 };
 
-/**
- * Draws a Poisson count. Knuth's exact method is retained for small means;
- * the continuity-corrected normal approximation avoids work proportional to
- * production-sized request rates and is accurate once the mean is large.
- */
+/** Uses Knuth sampling at small means and a rounded normal approximation at large means. */
 export const samplePoissonCount = (
   expectedCount: number,
   random: DeterministicRandom,
@@ -71,11 +67,7 @@ export const samplePoissonCount = (
   );
 };
 
-/**
- * Produces one aggregate second of arrivals. Bursty traffic is modeled as a
- * Poisson process with a log-normal intensity multiplier, which preserves the
- * requested mean while making variance exceed the mean.
- */
+/** Bursty arrivals use a mean-preserving log-normal multiplier over the Poisson rate. */
 export const sampleArrivalCount = (
   expectedCount: number,
   pattern: ArrivalPattern,
@@ -95,12 +87,7 @@ export const arrivalSquaredCoefficientOfVariation = (
 ): number =>
   pattern === "steady" ? 0 : pattern === "poisson" ? 1 : 1 + BURST_RATE_SCV;
 
-/**
- * Allen-Cunneen-style G/G/c waiting-time approximation. It is used only for
- * resource wait, not as a claim that a real service has exponential service
- * times or a stationary workload. Unstable queues are capped at the client
- * timeout because work beyond that boundary is represented as timeout/error.
- */
+/** Allen-Cunneen G/G/c estimate for resource wait, capped at the client timeout. */
 export const estimateQueueingDelay = ({
   arrivalRateRps,
   capacityRps,

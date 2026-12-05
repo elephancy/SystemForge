@@ -11,10 +11,7 @@ const fastStable64 = (value: string): string => {
   let left = 0x811c9dc5;
   let right = 0x9e3779b9;
 
-  // Validated simulation inputs are overwhelmingly ASCII. Hash that common
-  // case directly instead of allocating a second UTF-8 copy of the complete
-  // scenario and architecture for every run. Fall back to TextEncoder for any
-  // non-ASCII input so sf-input-v2 remains byte-for-byte compatible.
+  // Hash ASCII directly and encode other text as UTF-8 to preserve sf-input-v2 compatibility.
   for (let index = 0; index < value.length; index += 1) {
     const byte = value.charCodeAt(index);
     if (byte > 0x7f) {

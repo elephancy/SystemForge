@@ -1,0 +1,27 @@
+FROM node:26-trixie-slim AS build
+ARG VITE_CANONICAL_RELEASE_ENABLED=false
+ENV PNPM_HOME=/pnpm
+ENV PATH=$PNPM_HOME:$PATH
+ENV VITE_CANONICAL_RELEASE_ENABLED=$VITE_CANONICAL_RELEASE_ENABLED
+RUN npm install --global pnpm@11.16.0
+WORKDIR /workspace
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml tsconfig.json tsconfig.base.json ./
+COPY apps/web/package.json apps/web/package.json
+COPY packages/contracts/package.json packages/contracts/package.json
+COPY packages/sim-core/package.json packages/sim-core/package.json
+RUN pnpm install --frozen-lockfile
+COPY apps/web apps/web
+COPY packages/contracts packages/contracts
+COPY packages/sim-core packages/sim-core
+RUN pnpm --filter @systemforge/web build
+
+FROM nginx:1.31-alpine
+RUN apk upgrade --no-cache && apk add --no-cache 'libexpat>=2.10.0-r0'
+COPY deploy/nginx.conf /etc/nginx/nginx.conf
+COPY deploy/offline.html /usr/share/nginx/html/offline.html
+COPY --from=build /workspace/apps/web/dist/client /usr/share/nginx/html
+COPY --from=build /workspace/apps/web/dist/nginx /usr/share/nginx/html
+RUN chown -R nginx:nginx /usr/share/nginx/html /var/cache/nginx
+EXPOSE 8080
+USER nginx
+HEALTHCHECK --interval=15s --timeout=3s --retries=3 CMD wget -qO- http://127.0.0.1:8080/health || exit 1
